@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI Interactions of the week - John Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #21243D;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            padding: 20px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: flex-end;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #21243D;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #FF6464;
+        }
+
+        /* Post Header */
+        .post-header {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 20px 40px;
+        }
+
+        .post-header h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .post-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            font-size: 18px;
+            color: #21243D;
+        }
+
+        .post-meta span {
+            display: flex;
+            align-items: center;
+        }
+
+        .post-meta .separator {
+            width: 1px;
+            height: 20px;
+            background-color: #21243D;
+        }
+
+        /* Post Content */
+        .post-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px 80px;
+        }
+
+        .post-featured-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+
+        .post-content h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 40px 0 20px;
+            line-height: 1.4;
+        }
+
+        .post-content p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #21243D;
+            margin-bottom: 25px;
+        }
+
+        .post-content ul,
+        .post-content ol {
+            margin: 25px 0;
+            padding-left: 30px;
+        }
+
+        .post-content li {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .post-content blockquote {
+            border-left: 4px solid #FF6464;
+            padding-left: 25px;
+            margin: 30px 0;
+            font-style: italic;
+            color: #5a5a5a;
+        }
+
+        .post-content img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+
+        /* Footer */
+        footer {
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            color: #21243D;
+            font-size: 24px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #FF6464;
+        }
+
+        footer p {
+            font-size: 14px;
+            color: #21243D;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .post-header h1 {
+                font-size: 28px;
+            }
+
+            .post-content h2 {
+                font-size: 24px;
+            }
+
+            .post-featured-image {
+                height: 250px;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 20px;
+            }
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+            position: absolute;
+            right: 20px; 
+            top: 20px; 
+        }
+
+        /* Responsive mode */
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+                flex-direction: column;
+                align-items: center;
+                background-color: #fff;
+                position: absolute;
+                top: 70px;
+                right: 20px;
+                width: 200px;
+                padding: 20px;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+                border-radius: 8px;
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav a {
+                display: block;
+                margin: 10px 0;
+                color: #21243D;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+        <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+            <nav id="navbar">
+                <a href="work.html">Works</a>
+                <a href="blog-page.html" class="active">Blog</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <article>
+            <div class="post-header">
+                <h1>Designing Dashboards with usability in mind</h1>
+                <div class="post-meta">
+                    <span>12 Feb 2019</span>
+                    <span class="separator"></span>
+                    <span>Express, Handlebars</span>
+                </div>
+            </div>
+
+            <div class="post-content">
+                <img src="img/desain.png" alt="Featured Image" class="post-featured-image">
+
+                <h2>Heading 1</h2>
+                <h3>Heading 3</h3>
+                <p>Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. <br> Exercitation veniam consequat sunt nostrud amet.</p>
+                <img src="img/desain.png" alt="Featured Image" class="post-featured-image">
+                <img src="img/desain.png" alt="Featured Image" class="post-featured-image">
+
+                <h2>Key Principles of Good UI</h2>
+
+                <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+
+                <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://www.facebook.com/?locale=id_ID" aria-label="Facebook"><img src="img/fb.png" alt="fb"></a>
+                <a href="https://www.instagram.com/indftrynii_/?next=%2F&hl=id" aria-label="Instagram"><img src="img/insta.png" alt="instagram"></a>
+                <a href="https://x.com/indftyii" aria-label="Twitter"><img src="img/Group.png" alt="Twitter"></a>
+                <a href="https://www.linkedin.com/in/indah-fitriyani-72b774389/" aria-label="LinkedIn"><img src="img/Linkedin.png" alt="LinkedIn"></a>
+            </div>
+            <p>Copyright ©2020 All rights reserved</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.querySelector("#menu-toggle");
+        const navbar = document.querySelector("#navbar");
+
+        menuToggle.addEventListener("click", () => {
+            navbar.classList.toggle("active");
+        });
+    </script>
+</body>
+</html>
